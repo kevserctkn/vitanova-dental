@@ -91,3 +91,9 @@ function updateMeta(){
 }
 lang.addEventListener('click',updateMeta);
 updateMeta();
+const room=document.querySelector('#about img');
+if(room){
+  const localizeRoom=()=>room.alt=document.documentElement.lang==='en'?'Treatment room with a light blue dental chair':'Açık mavi diş koltuğu ve muayene odası';
+  lang.addEventListener('click',localizeRoom);
+  localizeRoom();
+}

@@ -17,3 +17,4 @@ Ana sayfa, hekimler, hizmetler, iletişim ve 404 sayfaları Türkçe ve İngiliz
 ## Ana sayfa güncellemesi
 Ana görsel OpenAI ImageGen ile üretildi. Randevu penceresi yalnızca tarih ve saat önizlemesi sunar. Veri göndermez.
 
+Muayene odası görseli de OpenAI ImageGen ile üretildi. Ana sayfadaki klinik ve hekim bölümleri Lokomax referansından uyarlandı.

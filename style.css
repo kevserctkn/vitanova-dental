@@ -73,3 +73,24 @@ textarea{display:block;padding:.75rem;width:100%;border-radius:.6rem;margin:.4re
 #contact [role=status]{margin-bottom:0}
 @media(min-width:760px){.contact{grid-template-columns:5fr 7fr}.team article{min-width:0}}
 @media(max-width:759px){.team{gap:2.5rem}.team article{max-width:440px;width:100%;margin:auto}}
+#services h2{margin-bottom:.8rem}
+#services>p,.callout p{text-align:center;margin:0 auto 3rem;max-width:34rem}
+#about{display:grid;align-items:center;gap:clamp(2rem,5vw,5rem)}
+#about img{width:100%;grid-column:auto}
+#staff{text-align:center;padding-top:1rem}
+#staff article{padding:0}
+#staff a{display:block;font-size:1.35rem;color:var(--ink);margin:0;text-decoration:none;font-weight:700}
+#staff a:hover{color:var(--teal)}
+#staff .portrait{margin-bottom:1rem;aspect-ratio:1/1;background-position-y:22%}
+#staff p{margin:.2rem auto}
+.callout{text-align:center;background:#d5e9ff}
+.callout p{margin-bottom:1.5rem}
+.callout h2{margin-bottom:.8rem}
+#faq{background:white}
+footer{background:var(--mist)}
+button:disabled{opacity:.58;cursor:not-allowed}
+@media(min-width:760px){
+#about{grid-template-columns:1fr 1fr}
+.hero h1{letter-spacing:-.04em;line-height:1.18}
+.hero strong{font-weight:700}
+}
