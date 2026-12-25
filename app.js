@@ -81,3 +81,13 @@ if(contact){
   };
 }
 if(new URLSearchParams(location.search).get('lang')==='en')lang.click();
+function updateMeta(){
+  const english=document.documentElement.lang==='en';
+  const description=document.querySelector('meta[name="description"]');
+  description.content=english?description.dataset.enDesc:description.dataset.tr;
+  document.querySelector('meta[property="og:title"]').content=document.title;
+  document.querySelector('meta[property="og:description"]').content=description.content;
+  document.querySelector('meta[property="og:locale"]').content=english?'en_US':'tr_TR';
+}
+lang.addEventListener('click',updateMeta);
+updateMeta();

@@ -1,0 +1,9 @@
+# VitaNova Dental
+
+> Antalya merkezli kurgusal bir diş kliniğini tanıtan iki dilli öğrenci projesi. Gerçek randevu ya da mesaj kabul etmez.
+
+## Sayfalar
+- [Ana sayfa](./index.html)
+- [Hekimler](./doktorlar.html)
+- [Hizmetler](./hizmetler.html)
+- [İletişim](./iletisim.html)
