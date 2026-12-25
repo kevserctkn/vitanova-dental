@@ -1,0 +1,15 @@
+# VitaNova Dental
+
+Web Tasarımının Temelleri güz finali için Türkçe ve İngilizce akıllı diş kliniği projesi. Kurgusal bir kliniktir.
+
+## Tasarım kaynağı
+
+Lokomax — [Dental Clinic Website](https://lokomax.com/lokomax-dental-clinic-website/) · [Figma, 04 Final UI](https://www.figma.com/design/O6F7w8OGgivZFEY3IwXpz9/Dental-Clinic-Preview?node-id=2-5&p=f)
+
+## Yerel önizleme
+
+index.html dosyasını tarayıcıda açın. Derleme gerekmez. HTML, CSS ve JavaScript kullanılır.
+
+## İlk sürüm
+
+Ana sayfa iskeleti, dil seçimi ve mobil menü. Görsel eşleştirme, iç sayfalar, randevu akışı, iletişim formu, 404 ve yayın henüz tamamlanmadı.
