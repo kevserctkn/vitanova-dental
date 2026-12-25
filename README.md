@@ -13,3 +13,6 @@ index.html dosyasını tarayıcıda açın. Derleme gerekmez. HTML, CSS ve JavaS
 ## İlk sürüm
 
 Ana sayfa iskeleti, dil seçimi ve mobil menü. Görsel eşleştirme, iç sayfalar, randevu akışı, iletişim formu, 404 ve yayın henüz tamamlanmadı.
+
+## Ana sayfa güncellemesi
+Ana görsel OpenAI ImageGen ile üretildi. Randevu penceresi yalnızca tarih ve saat önizlemesi sunar. Veri göndermez.
