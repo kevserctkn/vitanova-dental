@@ -97,3 +97,62 @@ if(room){
   lang.addEventListener('click',localizeRoom);
   localizeRoom();
 }
+
+// Animate only once, without hiding content before the observer runs.
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      reveal.unobserve(entry.target);
+      if (motion.matches && !entry.target.contains(document.activeElement)) {
+        entry.target.classList.add('revealed');
+      }
+    }
+  }, {rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('main > section:not(:first-child), .treat article').forEach(section=>{
+    if(section.getBoundingClientRect().top >= innerHeight) reveal.observe(section);
+  });
+}
+
+const staff = document.querySelector('#staff');
+if (staff) {
+  const track = staff.querySelector('.team');
+  const cards = [...track.children];
+  track.id = 'clinicians';
+  staff.querySelector('h2').id = 'staff-title';
+  staff.setAttribute('aria-labelledby','staff-title');
+  const controls = document.createElement('div');
+  controls.className = 'gallery-controls';
+  controls.innerHTML = '<button type="button" aria-controls="clinicians"><span aria-hidden="true">‹</span></button><output aria-live="polite"></output><button type="button" aria-controls="clinicians"><span aria-hidden="true">›</span></button>';
+  staff.append(controls);
+  const [prev,next] = controls.querySelectorAll('button');
+  const counter = controls.querySelector('output');
+  const compact = matchMedia('(max-width: 999px)');
+  const gap = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const active = () => Math.max(0, Math.min(cards.length-1,Math.round(track.scrollLeft/gap())));
+  function updateGallery(){
+    const en = document.documentElement.lang === 'en';
+    prev.setAttribute('aria-label',en?'Previous dentist':'Önceki hekim');
+    next.setAttribute('aria-label',en?'Next dentist':'Sonraki hekim');
+    const value = (active()+1)+' / '+cards.length;
+    if(counter.value!==value) counter.value=value;
+  }
+  function showCard(i){
+    const index = (i+cards.length)%cards.length;
+    track.scrollTo({left:gap()*index,behavior:motion.matches?'smooth':'instant'});
+  }
+  prev.onclick=()=>showCard(active()-1);
+  next.onclick=()=>showCard(active()+1);
+  staff.addEventListener('keydown',event=>{
+    if(!compact.matches || !['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    const index=(active()+(event.key==='ArrowRight'?1:-1)+cards.length)%cards.length;
+    if(track.contains(event.target))cards[index].querySelector('a').focus({preventScroll:true});
+    showCard(index);
+  });
+  track.addEventListener('scroll',updateGallery,{passive:true});
+  window.addEventListener('resize',updateGallery);
+  lang.addEventListener('click',updateGallery);
+  updateGallery();
+}

@@ -94,3 +94,26 @@ button:disabled{opacity:.58;cursor:not-allowed}
 .hero h1{letter-spacing:-.04em;line-height:1.18}
 .hero strong{font-weight:700}
 }
+
+.gallery-controls{display:none}
+@media(max-width:999px){
+  #staff .team{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.5rem;overscroll-behavior-x:contain}
+  #staff article{flex:0 0 100%;max-width:none;scroll-snap-align:center}
+  #staff .portrait{max-width:420px;margin-inline:auto}
+  .gallery-controls{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.2rem}
+  .gallery-controls button{color:var(--teal);font:1.8rem/1 Arial;border-radius:50%;width:46px;height:46px}
+  .gallery-controls output{font-variant-numeric:tabular-nums}
+}
+@media(prefers-reduced-motion:no-preference){
+  .revealed{animation:enter .45s ease-out}
+  .inner>.intro:first-child{animation:enter .32s ease-out}
+  dialog[open],nav.open,details[open]>p{animation:enter .22s ease-out}
+  #staff .portrait{transition:filter .2s ease}
+  #staff a:is(:hover,:focus-visible) .portrait{filter:brightness(1.05)}
+}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  html{scroll-behavior:auto}
+}
