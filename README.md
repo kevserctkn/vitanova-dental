@@ -10,9 +10,10 @@ Lokomax — [Dental Clinic Website](https://lokomax.com/lokomax-dental-clinic-we
 
 index.html dosyasını tarayıcıda açın. Derleme gerekmez. HTML, CSS ve JavaScript kullanılır.
 
-## İlk sürüm
+## Sayfalar
 
-Ana sayfa iskeleti, dil seçimi ve mobil menü. Görsel eşleştirme, iç sayfalar, randevu akışı, iletişim formu, 404 ve yayın henüz tamamlanmadı.
+Ana sayfa, hekimler, hizmetler, iletişim ve 404 sayfaları Türkçe ve İngilizce hazırlanmıştır. Dil tercihi bağlantılarda korunur. İletişim formu yalnızca tarayıcıda doğrulanır. Hekimler kurgusaldır. Portreler OpenAI ImageGen ile üretilmiştir.
 
 ## Ana sayfa güncellemesi
 Ana görsel OpenAI ImageGen ile üretildi. Randevu penceresi yalnızca tarih ve saat önizlemesi sunar. Veri göndermez.
+

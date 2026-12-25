@@ -1,3 +1,6 @@
+document.body.insertAdjacentHTML("afterbegin","<header><a class=\"brand\" href=\"index.html\"><svg width=\"36\" height=\"40\" viewBox=\"0 0 36 40\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" d=\"M18 6C3-3-1 11 5 21Q11 47 15 30Q18 18 21 30Q26 46 31 21C37 6 28 0 18 6Z\"/></svg>VitaNova Dental</a>\n<button id=\"menu\" aria-controls=\"nav\" aria-expanded=\"false\" data-en=\"Menu\">Menü</button>\n<nav id=\"nav\"><a href=\"index.html\" data-en=\"Home\">Ana sayfa</a><a href=\"doktorlar.html\" data-en=\"Dentists\">Doktorlar</a><a href=\"hizmetler.html\" data-en=\"Services\">Hizmetler</a><a href=\"iletisim.html\" data-en=\"Contact\">İletişim</a></nav>\n<button id=\"lang\" lang=\"en\" aria-label=\"English\">EN</button><button class=\"cta book\" data-en=\"Book appointment\">Randevu al</button></header>");
+document.body.insertAdjacentHTML("beforeend","<dialog aria-labelledby=\"title\"><form><h2 id=\"title\" data-en=\"Plan a visit\">Randevu planla</h2>\n<p data-en=\"Demo only. No real booking is made.\">Bu bir demodur. Gerçek randevu oluşturulmaz.</p>\n<label><span data-en=\"Weekday\">Tarih (hafta içi)</span><input type=\"date\" required></label>\n<label><span data-en=\"Time\">Saat</span><select><option>09:00</option><option>11:00</option><option>14:30</option><option>16:00</option></select></label>\n<p role=\"status\"></p><button class=\"cta\" data-en=\"Preview\">Önizle</button> <button type=\"button\" id=\"close\" data-en=\"Close\">Kapat</button></form></dialog><footer data-en=\"VitaNova Dental · Student project for a fictional clinic\">VitaNova Dental · Kurgusal klinik öğrenci projesi</footer>");
+const main=document.querySelector("main"), originalTitle=document.title;
 const menu=document.querySelector('#menu');
 const nav=document.querySelector('#nav');
 const lang=document.querySelector('#lang');
@@ -20,7 +23,19 @@ lang.onclick=()=>{
   lang.textContent=en?'TR':'EN';
   lang.lang=en?'tr':'en';
   lang.setAttribute('aria-label',en?'Türkçe':'English');
-  document.title='VitaNova Dental | '+(en?'Smart Dental Clinic':'Akıllı Diş Kliniği');
+  document.title=en?'VitaNova Dental | '+(main.dataset.title||'Smart Dental Clinic'):originalTitle;
+  const url=new URL(location.href);
+  url.searchParams.set('lang',code);
+  try{history.replaceState(null,'',url)}catch{}
+  document.querySelectorAll('a').forEach(a=>{
+    const target=new URL(a.href);
+    target.searchParams.set('lang',code);
+    a.href=target.href;
+  });
+  const note=document.querySelector('#contact [role=status]');
+  if(note)note.textContent='';
+  const image=document.querySelector('.hero img');
+  if(image)image.alt=en?'Dentist smiling with a young patient':'Çocuk hastasıyla gülümseyen diş hekimi';
 };
 const dialog=document.querySelector('dialog');
 const date=dialog.querySelector('input');
@@ -43,12 +58,26 @@ dialog.querySelector('form').onsubmit=event=>{
     (en?'Choose a weekday.':'Lütfen hafta içi bir gün seçin.'):
     (en?'Selected time — ':'Seçiminiz — ')+day.toLocaleDateString(en?'en-GB':'tr-TR',{dateStyle:'long'})+' · '+dialog.querySelector('select').value;
 };
-lang.addEventListener('click',()=>{
-  document.querySelector('img').alt=document.documentElement.lang==='en'?'Dentist smiling with a young patient':'Çocuk hastasıyla gülümseyen diş hekimi';
+const current=location.pathname.split('/').pop()||'index.html';
+nav.querySelectorAll('a').forEach(a=>{
+  if(a.getAttribute('href')===current){a.classList.add('active');a.setAttribute('aria-current','page')}
 });
-document.querySelectorAll('article').forEach(card=>card.prepend(document.querySelector('.brand svg').cloneNode(true)));
-function highlight(){
-  nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash===(location.hash||'#home')));
+document.querySelectorAll('#services article,.treat article').forEach(card=>card.prepend(document.querySelector('.brand svg').cloneNode(true)));
+const contact=document.querySelector('#contact');
+if(contact){
+  const fields=Array.from(contact.querySelectorAll('input,textarea'));
+  const note=contact.querySelector('[role=status]');
+  contact.oninput=e=>{e.target.removeAttribute('aria-invalid');note.textContent=''};
+  contact.onsubmit=e=>{
+    e.preventDefault();
+    const en=document.documentElement.lang==='en';
+    const messages=en?['Enter at least two characters for your name.','Enter a valid email address.','Write a message of at least 10 characters.']:['Ad soyad için en az iki karakter girin.','Geçerli bir e-posta adresi girin.','Mesajınız en az 10 karakter olmalı.'];
+    const bad=fields.findIndex((f,i)=>!f.validity.valid||f.value.trim().length<[2,1,10][i]);
+    if(bad!==-1){
+      fields[bad].setAttribute('aria-invalid','true');
+      fields[bad].focus();
+      note.textContent=messages[bad];
+    }else note.textContent=en?'Form validated. Demo only, nothing was sent.':'Form doğrulandı. Demo olduğu için mesaj gönderilmedi.';
+  };
 }
-window.addEventListener('hashchange',highlight);
-highlight();
+if(new URLSearchParams(location.search).get('lang')==='en')lang.click();
