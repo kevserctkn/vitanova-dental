@@ -18,3 +18,16 @@ Ana sayfa, hekimler, hizmetler, iletişim ve 404 sayfaları Türkçe ve İngiliz
 Ana görsel OpenAI ImageGen ile üretildi. Randevu penceresi yalnızca tarih ve saat önizlemesi sunar. Veri göndermez.
 
 Muayene odası görseli de OpenAI ImageGen ile üretildi. Ana sayfadaki klinik ve hekim bölümleri Lokomax referansından uyarlandı.
+
+## Yayın
+
+- [GitHub Pages yayın adresi](https://kevserctkn.github.io/vitanova-dental/)
+- [Kaynak kodu](https://github.com/kevserctkn/vitanova-dental)
+
+GitHub Pages için main dalının kök dizini kullanılır. Proje taşınırsa site haritası, robots.txt, 404 sayfasındaki taban yolu ve HTML paylaşım adresleri birlikte güncellenmelidir.
+
+## Çalıştırma ve kontrol
+
+Projeyi indirin ve klasöründe `python -m http.server 8000` çalıştırın. Tarayıcıda http://localhost:8000/ adresini açın. Python gerektirmeyen doğrudan dosya önizlemesi de desteklenir.
+
+390, 768 ve 1440 pikselde menüyü, dil tercihini, hekim bağlantılarını ve form hata mesajlarını kontrol edin. Galeride ok tuşlarını, randevu penceresinde Esc tuşunu deneyin. Hareket azaltma tercihi açıkken giriş animasyonları devre dışı kalır.
