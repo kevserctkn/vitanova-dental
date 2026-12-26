@@ -1,6 +1,29 @@
 document.body.insertAdjacentHTML("afterbegin","<header><a class=\"brand\" href=\"index.html\"><svg width=\"36\" height=\"40\" viewBox=\"0 0 36 40\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" d=\"M18 6C3-3-1 11 5 21Q11 47 15 30Q18 18 21 30Q26 46 31 21C37 6 28 0 18 6Z\"/></svg>VitaNova Dental</a>\n<button id=\"menu\" aria-controls=\"nav\" aria-expanded=\"false\" data-en=\"Menu\">Menü</button>\n<nav id=\"nav\"><a href=\"index.html\" data-en=\"Home\">Ana sayfa</a><a href=\"doktorlar.html\" data-en=\"Dentists\">Doktorlar</a><a href=\"hizmetler.html\" data-en=\"Services\">Hizmetler</a><a href=\"iletisim.html\" data-en=\"Contact\">İletişim</a></nav>\n<button id=\"lang\" lang=\"en\" aria-label=\"English\">EN</button><button class=\"cta book\" data-en=\"Book appointment\">Randevu al</button></header>");
 document.body.insertAdjacentHTML("beforeend","<dialog aria-labelledby=\"title\"><form><h2 id=\"title\" data-en=\"Plan a visit\">Randevu planla</h2>\n<p data-en=\"Demo only. No real booking is made.\">Bu bir demodur. Gerçek randevu oluşturulmaz.</p>\n<label><span data-en=\"Weekday\">Tarih (hafta içi)</span><input type=\"date\" required></label>\n<label><span data-en=\"Time\">Saat</span><select><option>09:00</option><option>11:00</option><option>14:30</option><option>16:00</option></select></label>\n<p role=\"status\"></p><button class=\"cta\" data-en=\"Preview\">Önizle</button> <button type=\"button\" id=\"close\" data-en=\"Close\">Kapat</button></form></dialog><footer data-en=\"VitaNova Dental · Student project for a fictional clinic\">VitaNova Dental · Kurgusal klinik öğrenci projesi</footer>");
 const main=document.querySelector("main"), originalTitle=document.title;
+const footer=document.querySelector('footer');
+footer.removeAttribute('data-en');
+footer.innerHTML=`
+<div class="footgrid">
+  <div class="identity"><p data-en="A fictional clinic created for a student project.">Öğrenci projesi için tasarlanmış kurgusal bir klinik.</p></div>
+  <div><h3 data-en="Explore">Kliniği keşfet</h3>
+    <a href="doktorlar.html" data-en="Our dentists">Hekimlerimiz</a>
+    <a href="hizmetler.html" data-en="Services">Hizmetlerimiz</a>
+    <a href="index.html#faq" data-en="FAQs">Sık sorulan sorular</a></div>
+  <div><h3 data-en="Opening hours">Çalışma saatleri</h3>
+    <p data-en="Monday – Friday">Pazartesi – Cuma</p><b>09.00 – 17.00</b>
+    <a href="iletisim.html" data-en="Contact us">Bize ulaşın</a></div>
+</div>`;
+footer.querySelector('.identity').prepend(document.querySelector('header .brand').cloneNode(true));
+const drawings=[
+'M13 5C7 2 3 6 5 13C7 19 7 26 10 26C12 26 12 17 15 17S18 26 20 26C23 26 23 18 25 14M19 5L21 1L23 5L27 7L23 9L21 13L19 9L15 7Z',
+'M3 8Q15 1 27 8L25 22Q15 28 5 22ZM3 15H7M12 15H18M23 15H27M7 12H12V18H7ZM18 12H23V18H18Z',
+'M15 4A11 11 0 1 0 15.1 4M15 4Q10 10 17 10M10 14V15M20 14V15M11 19Q15 23 19 19'
+];
+document.querySelectorAll('#services article,.treat article').forEach((card,i)=>{
+  card.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 30 30" aria-hidden="true"><path d="'+drawings[i]+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+});
+
 const menu=document.querySelector('#menu');
 const nav=document.querySelector('#nav');
 const lang=document.querySelector('#lang');
@@ -62,7 +85,7 @@ const current=location.pathname.split('/').pop()||'index.html';
 nav.querySelectorAll('a').forEach(a=>{
   if(a.getAttribute('href')===current){a.classList.add('active');a.setAttribute('aria-current','page')}
 });
-document.querySelectorAll('#services article,.treat article').forEach(card=>card.prepend(document.querySelector('.brand svg').cloneNode(true)));
+
 const contact=document.querySelector('#contact');
 if(contact){
   const fields=Array.from(contact.querySelectorAll('input,textarea'));

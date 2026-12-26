@@ -117,3 +117,49 @@ button:disabled{opacity:.58;cursor:not-allowed}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   html{scroll-behavior:auto}
 }
+
+/* Shared brand, service cards and navigation */
+:root{--ink:#101f3d;--teal:#2059db;--mist:#f4f8ff;--line:#dae5f5}
+body{font-family:"Segoe UI",Arial,sans-serif}
+header{border-bottom:1px solid #edf2f9}
+header .brand svg{width:32px}
+#menu{gap:.55rem}
+#menu::before{content:"";width:16px;height:2px;background:currentColor;box-shadow:0 -5px,0 5px}
+#menu[aria-expanded=true]::before{box-shadow:none}
+.hero{background:linear-gradient(115deg,#fff 43%,#f1f7ff)}
+.hero h1{letter-spacing:-.045em;line-height:1.12}
+.hero p{max-width:52ch;line-height:1.7}
+.hero img{box-shadow:0 18px 42px -24px #16458155}
+.cta{box-shadow:0 6px 15px -7px #124bc589}
+#services article{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);box-shadow:0 10px 30px -20px #15438033;padding:clamp(1.4rem,2.3vw,2.2rem)}
+#services article h3{font-size:1.32rem}
+#services article a{margin-top:auto;text-decoration:none;font-weight:600}
+#services article a:hover{text-decoration:underline}
+#services article:hover,#services article:focus-within{border-color:#98b9fb}
+#services article svg,.treat article svg{border-radius:14px;width:54px;height:54px;padding:11px;background:#e9f1ff}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:1.5rem/1 Arial;color:var(--teal)}
+details[open] summary::after{content:"−"}
+#faq{max-width:1100px;margin:auto}
+#faq h2{text-align:center}
+.callout{background:radial-gradient(circle at 0 100%,transparent 20%,#ffffff52 20.2%,transparent 20.5%),radial-gradient(circle at 100% 0,transparent 18%,#ffffff75 18.2%,transparent 18.5%),#d9eaff}
+footer{background:#10264b;color:white;padding-block:3rem}
+.footgrid{display:grid;gap:2rem}
+footer .brand svg{color:#86baff}
+footer p{color:#d5e3fb;margin:.7rem 0 .3rem;max-width:32ch}
+footer h3{font-size:1.12rem;margin-bottom:.6rem}
+footer a:not(.brand){display:flex;width:fit-content;color:#deebff}
+footer a:hover{text-decoration:underline}
+footer b{display:block;margin-bottom:.6rem}
+@media(min-width:760px){.footgrid{grid-template-columns:2fr 1fr 1fr}}
+@media(max-width:440px){
+header{gap:.35rem;padding-inline:4%}
+#menu{padding:0 .65rem}
+.hero .cta,.hero .secondary{font-size:.93rem;padding:.8rem .9rem;margin-bottom:.4rem}
+}
+@media(max-width:360px){#menu::before{display:none}.brand{font-size:.85rem}}
+@media(prefers-reduced-motion:no-preference){
+#services article svg{transition:transform .25s}
+#services article:hover svg{transform:rotate(-6deg) scale(1.06)}
+}
