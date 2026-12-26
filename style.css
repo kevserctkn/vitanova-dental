@@ -163,3 +163,20 @@ header{gap:.35rem;padding-inline:4%}
 #services article svg{transition:transform .25s}
 #services article:hover svg{transform:rotate(-6deg) scale(1.06)}
 }
+
+.clinic-photo{position:relative;width:100%}
+.clinic-photo img{width:100%}
+.tooth{position:absolute;width:22%;max-width:124px;top:5%;left:-5%;filter:drop-shadow(0 8px 10px #11397735);pointer-events:none}
+@media(min-width:760px){.clinic-photo{width:94%;justify-self:center}}
+@media(prefers-reduced-motion:no-preference){
+  .hero .clinic-photo{animation-delay:.1s}
+  .tooth{animation:float-tooth 2.3s ease-in-out 2}
+  .glint{transform-box:fill-box;transform-origin:center;animation:polish 2s .35s ease-in-out 2}
+  .tiny{animation-delay:.65s}
+  .clinic-photo:hover .tooth{animation-name:float-again}
+  .clinic-photo:hover .glint{animation-name:shine-again}
+  @keyframes float-tooth{50%{transform:translateY(-9%) rotate(8deg)}}
+  @keyframes float-again{50%{transform:translateY(-9%) rotate(8deg)}}
+  @keyframes polish{30%{transform:scale(.38) rotate(-28deg)}55%{transform:scale(1.16) rotate(12deg)}}
+  @keyframes shine-again{30%{transform:scale(.38) rotate(-28deg)}55%{transform:scale(1.16) rotate(12deg)}}
+}
